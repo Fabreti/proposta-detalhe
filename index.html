@@ -12,8 +12,8 @@
   --bg: #fafaf8; --surface: #ffffff; --border: rgba(0,0,0,.08);
   --border-strong: rgba(0,0,0,.14); --text: #1a1917; --muted: #6b6b67;
   --faint: #9a9a96; --fab: #534AB7; --fab-bg: #F4F3FD;
-  --det: #0F6E56; --det-bg: #EDF9F4; --det-border: #9FE1CB;
-  --amb: #BA7517; --amb-bg: #FEF5E4; --amb-border: #FAC775;
+  --det: #0F6E56; --det-bg: #EDF9F4;
+  --amb: #BA7517; --amb-bg: #FEF5E4;
   --max: 1200px; --pad: 48px;
 }
 html { scroll-behavior: smooth; }
@@ -39,13 +39,15 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .snav-btn.fab.active { background: var(--fab); border-color: var(--fab); color: #fff; }
 .snav-btn.det.active { background: var(--det); border-color: var(--det); color: #fff; }
 .snav-btn.amb.active { background: var(--amb); border-color: var(--amb); color: #fff; }
+.snav-btn.neg.active { background: #E24B4A; border-color: #E24B4A; color: #fff; }
+.snav-btn.prox.active { background: #3730A3; border-color: #3730A3; color: #fff; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px 44px 36px; min-height: 340px; display: flex; flex-direction: column; }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 7px; }
 .badge.fab { background: var(--fab-bg); color: var(--fab); }
 .badge.det { background: var(--det-bg); color: var(--det); }
 .badge.amb { background: var(--amb-bg); color: var(--amb); }
-.badge.neg { background: #F5F5F0; color: #555; }
+.badge.neg { background: #FDECEA; color: #A32D2D; }
 .badge.prox { background: #EEF2FF; color: #3730A3; }
 .card-num { font-family: 'DM Serif Display', serif; font-size: 14px; color: var(--faint); }
 .card-title { font-family: 'DM Serif Display', serif; font-size: 28px; font-weight: 400; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
@@ -61,7 +63,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .item-subitems { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
 .item-subitem { font-size: 11px; color: var(--muted); padding-left: 12px; position: relative; line-height: 1.5; }
 .item-subitem::before { content: '·'; position: absolute; left: 2px; font-weight: 700; color: var(--faint); }
-.phase-label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 16px 0 6px; }
+.phase-label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 8px 0 2px; }
 .cycles { margin-top: 20px; padding: 14px 16px; border-left: 2px solid var(--amb); background: rgba(186,117,23,.05); border-radius: 0 10px 10px 0; }
 .cycles-label { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--amb); margin-bottom: 6px; }
 .cycle-item { font-size: 12px; color: var(--muted); padding-left: 16px; position: relative; line-height: 1.5; padding-top: 2px; }
@@ -79,7 +81,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .pdot.active { background: var(--text); transform: scale(1.2); }
 .mapa-wrap { overflow-x: auto; padding-bottom: 16px; }
 .mapa-canvas { position: relative; width: 1500px; min-height: 560px; }
-.mapa-cols { display: flex; gap: 56px; padding: 80px 40px 80px; position: relative; z-index: 2; }
+.mapa-cols { display: flex; gap: 56px; padding: 80px 40px; position: relative; z-index: 2; }
 .mapa-col { display: flex; flex-direction: column; gap: 24px; flex: none; }
 .mnode { border-radius: 14px; border: 1.5px solid; padding: 14px 16px; cursor: pointer; transition: all .2s; width: 220px; }
 .mnode:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); }
@@ -101,41 +103,34 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .mfab .mn-label { color: #26215C; }
 .mfab .mn-summary { color: #534AB7; }
 .mfab .mn-detail { border-color: #C8C4F0; }
-.mfab .mn-sub { color: #3C3489; }
-.mfab .mn-item { color: #3C3489; }
+.mfab .mn-sub,.mfab .mn-item { color: #3C3489; }
 .mfab .mn-item::before { color: #534AB7; }
 .mfab .mn-cycles { background: #E3E1FA; }
-.mfab .mn-clbl { color: #534AB7; }
-.mfab .mn-ci { color: #3C3489; }
+.mfab .mn-clbl,.mfab .mn-ci { color: #3C3489; }
 .mdet { border-color: #9FE1CB; background: #EDF9F4; }
 .mdet .mn-badge { background: #0F6E56; color: #fff; }
 .mdet .mn-label { color: #04342C; }
 .mdet .mn-summary { color: #0F6E56; }
 .mdet .mn-detail { border-color: #B8EEDD; }
-.mdet .mn-sub { color: #085041; }
-.mdet .mn-item { color: #085041; }
+.mdet .mn-sub,.mdet .mn-item { color: #085041; }
 .mdet .mn-item::before { color: #0F6E56; }
 .mdet .mn-cycles { background: #C4EDE0; }
-.mdet .mn-clbl { color: #0F6E56; }
-.mdet .mn-ci { color: #085041; }
+.mdet .mn-clbl,.mdet .mn-ci { color: #085041; }
 .mamb { border-color: #FAC775; background: #FEF5E4; }
 .mamb .mn-badge { background: #BA7517; color: #fff; }
 .mamb .mn-label { color: #412402; }
 .mamb .mn-summary { color: #854F0B; }
 .mamb .mn-detail { border-color: #F5CC80; }
-.mamb .mn-sub { color: #633806; }
-.mamb .mn-item { color: #633806; }
+.mamb .mn-sub,.mamb .mn-item { color: #633806; }
 .mamb .mn-item::before { color: #BA7517; }
 .mamb .mn-cycles { background: #F5D898; }
-.mamb .mn-clbl { color: #854F0B; }
-.mamb .mn-ci { color: #633806; }
+.mamb .mn-clbl,.mamb .mn-ci { color: #633806; }
 .svg-over { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; z-index: 1; }
 .mapa-legend { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
 .mleg { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
 .mleg-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid; flex-shrink: 0; }
 .mleg-fwd { width: 28px; height: 2px; background: rgba(0,0,0,.2); border-radius: 1px; }
 .mleg-ret { width: 28px; height: 2px; background: #EF9F27; border-radius: 1px; }
-.proposta-section { padding-bottom: 80px; }
 .prop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; margin-bottom: 12px; }
 .prop-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; margin-bottom: 10px; }
 .prop-tag.setup { background: var(--fab-bg); color: var(--fab); }
@@ -152,7 +147,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 .prop-amount { font-size: 26px; font-weight: 500; color: var(--text); display: none; }
 .prop-amount.shown { display: block; }
 .show-btn.shown { display: none; }
-.prop-note { font-size: 12px; color: var(--faint); text-align: center; margin-top: 28px; line-height: 1.6; }
+.prop-note { font-size: 12px; color: var(--faint); text-align: center; margin-top: 28px; line-height: 1.6; padding-bottom: 80px; }
 @media (max-width: 768px) { :root { --pad: 24px; } .snav-btn { font-size: 11px; padding: 8px 4px; } .card { padding: 28px 20px 24px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -212,9 +207,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Vídeos editados 30–89s com gancho nos 3 primeiros segundos</div>
               <div class="mn-item">Material entregue sob demanda por performance</div>
               <div class="mn-item">CRM preenchido: histórico, status, imóvel, origem</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação recebida de</div>
-                <div class="mn-ci">Head Metrics — reunião mensal redefine prioridades</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação recebida de</div><div class="mn-ci">Head Metrics — reunião mensal redefine prioridades</div></div>
             </div>
           </div>
         </div>
@@ -238,9 +231,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Registro de clique no WhatsApp</div>
               <div class="mn-item">Registro de formulário enviado</div>
               <div class="mn-item">Dados conectam comportamento ao conjunto correto</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação recebida de</div>
-                <div class="mn-ci">Visitante no site — comportamento enriquece o pixel</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação recebida de</div><div class="mn-ci">Visitante no site — comportamento enriquece o pixel</div></div>
             </div>
           </div>
           <div class="mnode mfab" id="mn3" onclick="mtog(3)">
@@ -269,9 +260,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Meta: veio por descoberta</div>
               <div class="mn-item">Pixel registra: imóvel, tipo, valor, WhatsApp, formulário</div>
               <div class="mn-item">Audiência de remarketing cresce conforme volume aumenta</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div>
-                <div class="mn-ci">Tracking — comportamento enriquece os dados do pixel</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div><div class="mn-ci">Tracking — comportamento enriquece os dados do pixel</div></div>
             </div>
           </div>
         </div>
@@ -284,9 +273,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Exibe imóveis de mesmo tipo e faixa similar</div>
               <div class="mn-item">Campanha separada do público frio — tom diferente</div>
               <div class="mn-item">Funciona a partir de volume mínimo de visitantes</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div>
-                <div class="mn-ci">Anúncios frios — sinaliza necessidade de mais volume</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div><div class="mn-ci">Anúncios frios — sinaliza necessidade de mais volume</div></div>
             </div>
           </div>
           <div class="mnode mdet" id="mn6" onclick="mtog(6)">
@@ -297,9 +284,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Registrado no CRM · corretor notificado</div>
               <div class="mn-item">Atendimento em até 1h: 7x mais chance de converter</div>
               <div class="mn-item">CRM preenchido a cada interação</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div>
-                <div class="mn-ci">Integração API — status do lead dispara a integração</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div><div class="mn-ci">Integração API — status do lead dispara a integração</div></div>
             </div>
           </div>
           <div class="mnode mfab" id="mn7" onclick="mtog(7)">
@@ -310,9 +295,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
               <div class="mn-item">Resultado enviado para o Meta</div>
               <div class="mn-item">Resultado enviado para o Google</div>
               <div class="mn-item">Campanhas otimizam por venda, não só por lead</div>
-              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div>
-                <div class="mn-ci">Anúncios frios — perfis que compraram ajustam segmentação</div>
-              </div>
+              <div class="mn-cycles"><div class="mn-clbl">Retroalimentação enviada para</div><div class="mn-ci">Anúncios frios — perfis que compraram ajustam segmentação</div></div>
             </div>
           </div>
         </div>
@@ -349,7 +332,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
 <div class="divider" style="margin-top:48px"></div>
 
 <div class="container">
-  <div class="section-header proposta-section">
+  <div class="section-header">
     <div class="section-eyebrow">Investimento</div>
     <div class="section-title">O que está incluído</div>
     <div class="section-sub">Clique em cada item para ver o valor.</div>
@@ -402,88 +385,11 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
     </div>
   </div>
 
-  <p class="prop-note" style="margin-bottom:48px">A verba de mídia é paga diretamente pela Imobiliária Detalhe nas plataformas Google e Meta — não está incluída nestes valores.</p>
-</div>
-
-<div class="divider"></div>
-
-<!-- ITEM 10 - RESPONSABILIDADE DETALHE -->
-<div class="container">
-  <div class="section-header">
-    <div class="section-eyebrow">Item 10</div>
-    <div class="section-title">Responsabilidade Detalhe</div>
-    <div class="section-sub">Itens que não estão inclusos nesta proposta e são de responsabilidade da Imobiliária Detalhe.</div>
-  </div>
-  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px 44px 36px;margin-bottom:48px">
-    <div class="items">
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Criação de campanhas orgânicas (ações comerciais)</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Criação de roteiros e estruturas de roteiros</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Edição de vídeos</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Direcionamento para designer e filmmaker sobre criativos</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Definição de calendário de postagens</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Fornecimento de vídeos e materiais estáticos para o tráfego</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Desenvolvimento e criação de anúncios estáticos</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#E24B4A"></div><div class="item-body"><div class="item-text">Postagem no feed</div></div></div>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ITEM 11 - PRÓXIMOS PASSOS -->
-<div class="container">
-  <div class="section-header">
-    <div class="section-eyebrow">Item 11</div>
-    <div class="section-title">Próximos passos</div>
-    <div class="section-sub">Da aprovação desta proposta ao início das campanhas.</div>
-  </div>
-  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px 44px 36px;margin-bottom:80px">
-    <div class="items">
-
-      <div class="phase-label">Fase 1 — Formalização</div>
-      <div class="item"><div class="item-dot" style="background:#3730A3"></div><div class="item-body"><div class="item-text">1. Aceite desta proposta</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#3730A3"></div><div class="item-body"><div class="item-text">2. Assinatura do contrato</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#3730A3"></div><div class="item-body"><div class="item-text">3. Fornecimento de dados da empresa</div><div class="item-sub">Formulário: <a href="https://form.respondi.app/l7d6DAX9" target="_blank">https://form.respondi.app/l7d6DAX9</a></div></div></div>
-
-      <div class="phase-label">Fase 2 — Onboarding</div>
-      <div class="item"><div class="item-dot" style="background:#0F6E56"></div><div class="item-body"><div class="item-text">4. Fornecimento de acessos</div><div class="item-sub">Business Manager, conta Meta Ads, conta Google Ads e Tecimob</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#0F6E56"></div><div class="item-body"><div class="item-text">5. Reunião de briefing</div><div class="item-sub">Conhecendo mais sobre a empresa, persona e imóveis prioritários</div></div></div>
-
-      <div class="phase-label">Fase 3 — Configuração técnica</div>
-      <div class="item"><div class="item-dot" style="background:#534AB7"></div><div class="item-body">
-        <div class="item-text">6. Tracking avançado</div>
-        <div class="item-subitems">
-          <div class="item-subitem">Instalação e configuração do Google Tag Manager</div>
-          <div class="item-subitem">Configuração do Pixel Meta e GA4</div>
-          <div class="item-subitem">Configuração do Gerenciador de Eventos — ViewContent (tipo + valor do imóvel), Lead e Contact</div>
-          <div class="item-subitem">Configuração do Gerenciador de Comércio e Conjuntos por tipo e faixa de preço</div>
-          <div class="item-subitem">Configuração de conversões no Google Ads via GTM</div>
-        </div>
-      </div></div>
-      <div class="item"><div class="item-dot" style="background:#534AB7"></div><div class="item-body"><div class="item-text">7. Integração feed Tecimob → catálogo Meta</div><div class="item-sub">Sincronização automática diária do portfólio de imóveis</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#534AB7"></div><div class="item-body"><div class="item-text">8. Configurações adicionais Meta Ads e Instagram</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#534AB7"></div><div class="item-body"><div class="item-text">9. Criação de públicos e audiências de remarketing (Meta)</div></div></div>
-
-      <div class="phase-label">Fase 4 — Criação</div>
-      <div class="item"><div class="item-dot" style="background:#BA7517"></div><div class="item-body">
-        <div class="item-text">10. Criação de campanhas, conjuntos de anúncios e anúncios</div>
-        <div class="item-subitems">
-          <div class="item-subitem">Google Ads: campanhas de busca residencial e lotes, criação de palavras-chave e lista inicial de palavras negativas</div>
-          <div class="item-subitem">Meta Ads: campanhas frio residencial, frio lotes e remarketing com catálogo dinâmico</div>
-        </div>
-      </div></div>
-      <div class="item"><div class="item-dot" style="background:#0F6E56"></div><div class="item-body"><div class="item-text">11. Gravação e edição de vídeos (Detalhe)</div></div></div>
-      <div class="item"><div class="item-dot" style="background:#0F6E56"></div><div class="item-body"><div class="item-text">12. Criação de materiais estáticos — fotos e artes (Detalhe)</div></div></div>
-
-      <div class="phase-label">Fase 5 — Lançamento</div>
-      <div class="item"><div class="item-dot" style="background:#1a1917"></div><div class="item-body"><div class="item-text">13. Início das campanhas com teste de públicos e criativos</div></div></div>
-
-    </div>
-  </div>
+  <p class="prop-note">A verba de mídia é paga diretamente pela Imobiliária Detalhe nas plataformas Google e Meta — não está incluída nestes valores.</p>
 </div>
 
 <script>
-const S=[
+const S = [
   {label:'Portfólio',who:'det',badge:'Detalhe',title:'Portfólio de imóveis',sub:'O ponto de partida — tudo começa aqui',items:[{dot:'#0F6E56',text:'Imóveis no Tecimob com dados completos',sub:'Casas, apartamentos e lotes com fotos, preço e endereço'},{dot:'#0F6E56',text:'Fotos mín. 8 por imóvel em 1:1 e 9:16',sub:'Proporções obrigatórias para feed e stories/reels'},{dot:'#0F6E56',text:'Vídeos editados 30–89s',sub:'Gancho nos primeiros 3s · 3–5 variações de gancho e CTA'},{dot:'#0F6E56',text:'Material entregue sob demanda',sub:'A cadência é ditada pela performance dos criativos ativos'},{dot:'#0F6E56',text:'CRM preenchido a cada interação',sub:'Histórico, imóvel de interesse, status e origem do lead'}],cycles:['Reunião mensal redefine quais imóveis e tipos priorizar','Material solicitado conforme saturação detectada na gestão']},
   {label:'Infraestrutura',who:'fab',badge:'Fabreti',title:'Infraestrutura técnica',sub:'Configuração única — base de tudo que vem depois',items:[{dot:'#534AB7',text:'Google Tag Manager + GA4',sub:'Central de controle de todos os rastreamentos'},{dot:'#534AB7',text:'Pixel Meta instalado via GTM',sub:'Base do remarketing e do catálogo dinâmico'},{dot:'#534AB7',text:'Catálogo de imóveis no Meta',sub:'Tipo setor imobiliário — diferente do catálogo comum'},{dot:'#534AB7',text:'Feed Tecimob → catálogo Meta',sub:'Sincronização automática diária'},{dot:'#534AB7',text:'Conjuntos por tipo e faixa de preço',sub:'Casas até R$500k · lotes · aptos acima de R$600k'}]},
   {label:'Tracking',who:'fab',badge:'Fabreti',title:'Rastreamento de comportamento',sub:'Sem dados precisos, não há otimização real',items:[{dot:'#534AB7',text:'Visualização de imóvel registrada',sub:'Tipo e valor capturados — conecta o visitante ao imóvel correto no catálogo'},{dot:'#534AB7',text:'Clique no WhatsApp registrado',sub:'Micro-conversão que indica interesse antes do formulário'},{dot:'#534AB7',text:'Envio de formulário registrado',sub:'Conversão principal — alimenta otimização no Google e Meta'},{dot:'#534AB7',text:'Conversões configuradas no Google',sub:'Necessário para o algoritmo otimizar lances automaticamente'}],cycles:['Comportamento do visitante enriquece dados do sistema progressivamente']},
@@ -493,16 +399,81 @@ const S=[
   {label:'Lead + CRM',who:'det',badge:'Detalhe',title:'Lead chega · atendimento · CRM',sub:'A captação é nossa responsabilidade · a conversão começa aqui',items:[{dot:'#0F6E56',text:'Lead entra com nome, contato e imóvel de interesse',sub:'Via formulário do site ou clique direto no WhatsApp'},{dot:'#0F6E56',text:'Registrado automaticamente no CRM Tecimob',sub:'Corretor responsável recebe notificação'},{dot:'#0F6E56',text:'Atendimento em até 1 hora — crítico',sub:'Lead contactado em até 1h tem 7x mais chance de converter'},{dot:'#0F6E56',text:'CRM preenchido a cada interação',sub:'Origem, imóvel de interesse, histórico e status do lead'}],cycles:['Status do lead no CRM alimenta a integração com as plataformas de anúncio']},
   {label:'Integração API',who:'fab',badge:'Fabreti',title:'Integração resultado de venda → campanhas',sub:'Venda fechada ensina o sistema a buscar mais do mesmo perfil',items:[{dot:'#534AB7',text:'Status do lead capturado automaticamente do CRM',sub:'Quando corretor atualiza para visita, proposta ou venda'},{dot:'#534AB7',text:'Resultado enviado para o Meta',sub:'Algoritmo aprende quem de fato comprou — não só quem clicou'},{dot:'#534AB7',text:'Resultado enviado para o Google',sub:'Otimiza lances para atrair mais pessoas com o mesmo perfil'},{dot:'#534AB7',text:'Campanhas otimizam por venda, não só por lead',sub:'Diferença significativa em qualidade de lead ao longo do tempo'}],cycles:['Meta e Google ajustam automaticamente público para perfis similares aos que compraram']},
   {label:'Head Metrics',who:'amb',badge:'Fabreti',title:'Gestão contínua e acompanhamento',sub:'Monitoramento constante · decisão com dados',items:[{dot:'#BA7517',text:'Monitoramento constante de performance',sub:'CPL por canal e tipo de imóvel · frequência · volume de leads · orçamento'},{dot:'#BA7517',text:'Troca de criativos baseada em dados',sub:'Frequência e custo por lead são exemplos de indicadores analisados'},{dot:'#BA7517',text:'Filtro intensivo de buscas irrelevantes no Google',sub:'Diário nas primeiras semanas · diminui conforme o tráfego se qualifica'},{dot:'#BA7517',text:'Head Metrics — painel centralizado',sub:'Google + Meta em um único lugar · Detalhe acompanha em tempo real'},{dot:'#BA7517',text:'Reunião mensal de alinhamento',sub:'Resultados · imóveis prioritários · ajuste de verba para o próximo ciclo'}],cycles:['Análise define criativos a pausar e material a solicitar','Reunião mensal redefine portfólio e reinicia o ciclo']},
+  {label:'Responsabilidade',who:'neg',badge:'Detalhe',title:'Responsabilidade Detalhe',sub:'Itens que não estão inclusos nesta proposta e são de responsabilidade da Imobiliária Detalhe.',items:[
+    {dot:'#E24B4A',text:'Criação de campanhas orgânicas (ações comerciais)'},
+    {dot:'#E24B4A',text:'Criação de roteiros e estruturas de roteiros'},
+    {dot:'#E24B4A',text:'Edição de vídeos'},
+    {dot:'#E24B4A',text:'Direcionamento para designer e filmmaker sobre criativos'},
+    {dot:'#E24B4A',text:'Definição de calendário de postagens'},
+    {dot:'#E24B4A',text:'Fornecimento de vídeos e materiais estáticos para o tráfego'},
+    {dot:'#E24B4A',text:'Desenvolvimento e criação de anúncios estáticos'},
+    {dot:'#E24B4A',text:'Postagem no feed'},
+  ]},
+  {label:'Próximos passos',who:'prox',badge:'Próximos passos',title:'Próximos passos',sub:'Da aprovação desta proposta ao início das campanhas.',phases:[
+    {label:'Fase 1 — Formalização',items:[
+      {dot:'#3730A3',text:'1. Aceite desta proposta'},
+      {dot:'#3730A3',text:'2. Assinatura do contrato'},
+      {dot:'#3730A3',text:'3. Fornecimento de dados da empresa',sub:'Formulário: <a href="https://form.respondi.app/l7d6DAX9" target="_blank">https://form.respondi.app/l7d6DAX9</a>'},
+    ]},
+    {label:'Fase 2 — Onboarding',items:[
+      {dot:'#0F6E56',text:'4. Fornecimento de acessos',sub:'Business Manager, conta Meta Ads, conta Google Ads e Tecimob'},
+      {dot:'#0F6E56',text:'5. Reunião de briefing',sub:'Conhecendo mais sobre a empresa, persona e imóveis prioritários'},
+    ]},
+    {label:'Fase 3 — Configuração técnica',items:[
+      {dot:'#534AB7',text:'6. Tracking avançado',subitems:['Instalação e configuração do Google Tag Manager','Configuração do Pixel Meta e GA4','Configuração do Gerenciador de Eventos — ViewContent (tipo + valor do imóvel), Lead e Contact','Configuração do Gerenciador de Comércio e Conjuntos por tipo e faixa de preço','Configuração de conversões no Google Ads via GTM']},
+      {dot:'#534AB7',text:'7. Integração feed Tecimob → catálogo Meta',sub:'Sincronização automática diária do portfólio de imóveis'},
+      {dot:'#534AB7',text:'8. Configurações adicionais Meta Ads e Instagram'},
+      {dot:'#534AB7',text:'9. Criação de públicos e audiências de remarketing (Meta)'},
+    ]},
+    {label:'Fase 4 — Criação',items:[
+      {dot:'#BA7517',text:'10. Criação de campanhas, conjuntos de anúncios e anúncios',subitems:['Google Ads: campanhas de busca residencial e lotes, criação de palavras-chave e lista inicial de palavras negativas','Meta Ads: campanhas frio residencial, frio lotes e remarketing com catálogo dinâmico']},
+      {dot:'#0F6E56',text:'11. Gravação e edição de vídeos (Detalhe)'},
+      {dot:'#0F6E56',text:'12. Criação de materiais estáticos — fotos e artes (Detalhe)'},
+    ]},
+    {label:'Fase 5 — Lançamento',items:[
+      {dot:'#1a1917',text:'13. Início das campanhas com teste de públicos e criativos'},
+    ]},
+  ]},
 ];
 
 let cur=0;
-function bc(w){return w==='fab'?'fab':w==='det'?'det':'amb';}
+function bc(w){return w==='fab'?'fab':w==='det'?'det':w==='amb'?'amb':w==='neg'?'neg':'prox';}
+
+function renderPhases(phases){
+  return phases.map(ph=>`
+    <div class="phase-label">${ph.label}</div>
+    ${ph.items.map(it=>`
+      <div class="item">
+        <div class="item-dot" style="background:${it.dot}"></div>
+        <div class="item-body">
+          <div class="item-text">${it.text}</div>
+          ${it.sub?`<div class="item-sub">${it.sub}</div>`:''}
+          ${it.subitems?`<div class="item-subitems">${it.subitems.map(s=>`<div class="item-subitem">${s}</div>`).join('')}</div>`:''}
+        </div>
+      </div>`).join('')}
+  `).join('');
+}
+
 function render(){
   const s=S[cur],cls=bc(s.who);
   document.getElementById('snav').innerHTML=S.map((st,i)=>`<button class="snav-btn ${bc(st.who)} ${i===cur?'active':''}" onclick="jump(${i})">${st.label}</button>`).join('');
   const hh=s.highlight?`<div class="highlight"><div class="highlight-label">${s.highlight.label}</div>${s.highlight.items.map(it=>`<div class="highlight-item">${it}</div>`).join('')}</div>`:'';
   const ch=s.cycles?`<div class="cycles"><div class="cycles-label">Retroalimentação</div>${s.cycles.map(c=>`<div class="cycle-item">${c}</div>`).join('')}</div>`:'';
-  document.getElementById('card').innerHTML=`<div class="card-top"><span class="badge ${cls}">${s.badge}</span><span class="card-num">${cur+1} / ${S.length}</span></div><div class="card-title">${s.title}</div><div class="card-sub">${s.sub}</div><div class="items">${s.items.map(it=>`<div class="item"><div class="item-dot" style="background:${it.dot}"></div><div class="item-body"><div class="item-text">${it.text}</div>${it.sub?`<div class="item-sub">${it.sub}</div>`:''}</div></div>`).join('')}</div>${hh}${ch}`;
+  const itemsHtml = s.phases ? renderPhases(s.phases) : s.items.map(it=>`
+    <div class="item">
+      <div class="item-dot" style="background:${it.dot}"></div>
+      <div class="item-body">
+        <div class="item-text">${it.text}</div>
+        ${it.sub?`<div class="item-sub">${it.sub}</div>`:''}
+        ${it.subitems?`<div class="item-subitems">${it.subitems.map(s=>`<div class="item-subitem">${s}</div>`).join('')}</div>`:''}
+      </div>
+    </div>`).join('');
+  document.getElementById('card').innerHTML=`
+    <div class="card-top"><span class="badge ${cls}">${s.badge}</span><span class="card-num">${cur+1} / ${S.length}</span></div>
+    <div class="card-title">${s.title}</div>
+    <div class="card-sub">${s.sub}</div>
+    <div class="items">${itemsHtml}</div>
+    ${hh}${ch}`;
   document.getElementById('prog').innerHTML=S.map((_,i)=>`<div class="pdot ${i===cur?'active':''}"></div>`).join('');
   document.getElementById('count').textContent=`${cur+1} de ${S.length}`;
   document.getElementById('prev').disabled=cur===0;
